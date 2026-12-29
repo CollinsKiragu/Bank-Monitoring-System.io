@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SBM Bank Systems Monitoring Dashboard — Manager Briefing</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 17mm 18mm 18mm;
+    }
+
+    :root {
+      color-scheme: light;
+      --navy: #102a43;
+      --blue: #185b83;
+      --sbm-blue: #1f3b70;
+      --sbm-cyan: #1ab1d5;
+      --teal: #13806f;
+      --ink: #243b53;
+      --muted: #526579;
+      --line: #d7e1ea;
+      --pale: #f1f6fa;
+      --green: #e7f5ef;
+      --amber: #fff3dc;
+      --red: #fdeceb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font: 10.2pt/1.48 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { color: var(--navy); line-height: 1.2; }
+    h1 { font-size: 30pt; margin-bottom: 12pt; }
+    h2 {
+      font-size: 19pt;
+      margin: 22pt 0 9pt;
+      padding-bottom: 5pt;
+      border-bottom: 2px solid #d5e7ee;
+    }
+    h3 { font-size: 12pt; margin: 14pt 0 5pt; }
+    p { margin-bottom: 8pt; }
+    ul, ol { margin: 4pt 0 12pt; padding-left: 19pt; }
+    li { margin: 3pt 0; }
+    strong { color: #173a53; }
+
+    .cover {
+      min-height: 245mm;
+      padding: 27mm 20mm 20mm;
+      color: white;
+      border-top: 7px solid var(--sbm-cyan);
+      background: var(--sbm-blue);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+    }
+    .cover .eyebrow {
+      color: #b7edf7;
+      font-size: 10pt;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .cover h1 {
+      color: white;
+      max-width: 150mm;
+      font-size: 33pt;
+      margin: 13mm 0 7mm;
+    }
+    .cover .subtitle {
+      max-width: 130mm;
+      color: #e2edf7;
+      font-size: 16pt;
+      line-height: 1.38;
+    }
+    .cover .cover-rule {
+      width: 35mm;
+      height: 4px;
+      margin: 15mm 0;
+      background: var(--sbm-cyan);
+    }
+    .cover .cover-note {
+      max-width: 145mm;
+      padding: 11pt 13pt;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 6px;
+      color: var(--navy);
+      background: white;
+      font-size: 10pt;
+    }
+    .cover .cover-footer {
+      color: #d7e5f1;
+      font-size: 9pt;
+    }
+
+    .doc-body { padding: 0; }
+    .section-label {
+      margin: 22pt 0 -15pt;
+      color: var(--teal);
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+    .callout {
+      margin: 12pt 0;
+      padding: 10pt 12pt;
+      border-left: 4px solid var(--teal);
+      background: var(--pale);
+    }
+    .callout.caution {
+      border-color: #ce8b24;
+      background: var(--amber);
+    }
+    .callout.critical {
+      border-color: #c94b4b;
+      background: var(--red);
+    }
+    .small { color: var(--muted); font-size: 8.8pt; }
+    .muted { color: var(--muted); }
+    .tag {
+      display: inline-block;
+      padding: 2pt 6pt;
+      border-radius: 10px;
+      font-size: 8pt;
+      font-weight: 700;
+    }
+    .tag.ready { background: var(--green); color: #176247; }
+    .tag.pending { background: var(--amber); color: #78531b; }
+    .tag.notbuilt { background: var(--red); color: #8e3333; }
+
+    table {
+      width: 100%;
+      margin: 9pt 0 14pt;
+      border-collapse: collapse;
+      font-size: 9pt;
+    }
+    th {
+      padding: 7pt 7pt;
+      color: white;
+      background: var(--navy);
+      text-align: left;
+      vertical-align: top;
+    }
+    td {
+      padding: 7pt;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f7fafc; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8pt;
+      margin: 12pt 0;
+    }
+    .stat {
+      padding: 10pt;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: #f8fbfd;
+    }
+    .stat b {
+      display: block;
+      margin-bottom: 3pt;
+      color: var(--blue);
+      font-size: 15pt;
+    }
+    .flow {
+      margin: 13pt 0;
+      padding: 12pt;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: #f7fafc;
+      color: #183c54;
+      font-weight: 700;
+      text-align: center;
+    }
+    .flow span { color: var(--teal); padding: 0 6pt; }
+
+    figure {
+      margin: 12pt 0 16pt;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    figure img {
+      display: block;
+      max-width: 100%;
+      max-height: 220mm;
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      border: 1px solid #d8e1e8;
+      border-radius: 4px;
+    }
+    figure.wide img { width: 100%; max-height: none; }
+    figcaption {
+      margin-top: 5pt;
+      color: var(--muted);
+      font-size: 8.5pt;
+      text-align: left;
+    }
+    .screenshot-page { page-break-before: always; }
+    .footnote {
+      margin-top: 22pt;
+      padding-top: 7pt;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 8pt;
+    }
+    .decision-box {
+      margin: 12pt 0;
+      padding: 12pt 14pt;
+      border: 1px solid #b8d8d0;
+      border-radius: 5px;
+      background: #eef8f5;
+    }
+    .decision-box h3 { margin-top: 0; color: #125746; }
+
+    @media screen {
+      body { max-width: 920px; margin: 26px auto; padding: 0 24px; }
+      .cover { min-height: 920px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div>
+      <div class="eyebrow">Management briefing · discussion draft</div>
+      <h1>SBM Bank Systems Monitoring Dashboard</h1>
+      <div class="cover-rule"></div>
+      <p class="subtitle">A central operational view for system health, history, alerts, and investigation.</p>
+    </div>
+    <div>
+      <p class="cover-note"><strong>Purpose of this brief</strong><br>
+        Explain the product being built, the operational problems it is intended to address,
+        the functions demonstrated today, and the approvals needed to turn the interface
+        into an approved production monitoring service.</p>
+      <p class="cover-footer">Prepared 29 December 2026 · Current screenshots contain synthetic sample values only.</p>
+    </div>
+  </section>
+
+  <main class="doc-body">
+    <div class="section-label">01 · Executive view</div>
+    <h2>Executive summary</h2>
+    <p>
+      The Bank Systems Monitoring Dashboard is being designed as one place for authorized
+      operations staff to see the condition of a fleet of approximately 30 bank systems,
+      investigate an individual system, review its recent history, and identify conditions
+      that need attention. The interface is organized around fleet overview, system detail,
+      historical records, and alerts.
+    </p>
+    <p>
+      The project addresses a common operational challenge: health information can be
+      distributed across separate systems and teams, making it harder to see a fleet-wide
+      issue, understand whether a condition is new or recurring, and route an investigation
+      promptly. The intended solution is to normalize approved monitoring data into a
+      consistent dashboard, show freshness and collection failures explicitly, retain
+      useful history, and provide actionable alert context.
+    </p>
+    <div class="callout caution">
+      <strong>Important status distinction:</strong> the current application is an interactive
+      prototype. Its readings, operating-system labels, health states, thresholds, and alert
+      scenarios are generated examples. It does not collect data from bank systems, connect
+      to PIM/PAM, or send email/SMS. The screenshots in this document demonstrate the planned
+      operator experience, not current live monitoring.
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>~30</b>Systems in the intended initial fleet</div>
+      <div class="stat"><b>8 named</b>Initial display names are represented in the interface</div>
+      <div class="stat"><b>Read-only</b>Intended monitoring posture; no automated remediation</div>
+    </div>
+
+    <h3>At a glance</h3>
+    <table>
+      <tr><th>Topic</th><th>Summary</th></tr>
+      <tr><td>What it is</td><td>A centralized health, history, and alerting interface for authorized operations users.</td></tr>
+      <tr><td>Who it serves</td><td>Operations staff investigating system health; administrators managing inventory and access; auditors reviewing authorized records.</td></tr>
+      <tr><td>What is demonstrated</td><td>Fleet summary, system list and detail, synthetic history filters and exports, incident presentation, local sound controls, and prototype administration screens.</td></tr>
+      <tr><td>What remains</td><td>Approved telemetry sources/collectors, production identity and authorization, secure hosting/storage, audit integration, and real alert delivery.</td></tr>
+    </table>
+
+    <div class="section-label">02 · Need and value</div>
+    <h2>What operational problem does it address?</h2>
+    <p>The project is intended to make routine monitoring and initial investigation more consistent across systems that may run different operating systems and expose different metrics.</p>
+    <table>
+      <tr><th>Operational difficulty</th><th>How the proposed dashboard helps</th></tr>
+      <tr><td>Health information is spread across tools or owners.</td><td>Provide one fleet view with consistent status, resource summaries, and last-check/freshness context, once approved sources are connected.</td></tr>
+      <tr><td>Operators notice a degradation late.</td><td>Evaluate approved thresholds and heartbeat/freshness checks, then surface warning, critical, unreachable, and unknown states distinctly.</td></tr>
+      <tr><td>A single current value lacks context.</td><td>Keep per-system readings over time so an operator can compare recent conditions and export a selected time range.</td></tr>
+      <tr><td>Alert lists can be noisy or hard to investigate.</td><td>Group active conditions by system, show the measured value, threshold and time, and avoid treating the alert as a confirmed root cause.</td></tr>
+      <tr><td>Different operating systems expose different capabilities.</td><td>Use a normalized metric contract with explicit states such as collected, not supported, not configured, stale, and collection failed.</td></tr>
+      <tr><td>Privileged access and operational changes require control.</td><td>Keep collection read-only and subject to approved PIM/PAM controls, least privilege, role restrictions, and audit requirements.</td></tr>
+    </table>
+    <p class="small">These are intended benefits. Baselines and improvement targets should be agreed with Operations before a production pilot; no performance improvement is claimed from the synthetic prototype.</p>
+
+    <div class="section-label">03 · Product experience</div>
+    <h2>What the application is being built to do</h2>
+    <h3>1. Fleet overview</h3>
+    <p>Summarize the number of systems and their health categories, show a fleet-level status trend, list current conditions, and provide searchable system tables with status filters. Operators can manually save a snapshot; <em>Refresh demo</em> refreshes synthetic readings only. The status model is designed to distinguish healthy, warning, critical, unreachable, and stale/unknown data rather than treating missing information as healthy.</p>
+
+    <h3>2. System inventory and drill-down</h3>
+    <p>Operators can select a system and inspect its identity, operating-system label, health state, core resource readings, source/freshness information, and an expanded telemetry catalog. The catalog is organized into CPU; memory and swap; temperature, power and cooling; storage; GPU; network; processes/OS; security/services; and TLS/certificate checks. Actual measurements will depend on the approved source and each system's capabilities.</p>
+    <p>The initial display names configured in the prototype are Amlock, Bancassurance, Flexcube, iTax, Ntellicheck, Oracle BI, Sybrin Nitro, and Vision BI. Names and sample OS labels shown in the prototype are not a confirmed production inventory; the remaining systems and supported OS/version details still need to be provided and verified.</p>
+
+    <h3>3. Per-system history</h3>
+    <p>Open a system, choose a time window (last hour, 2 hours, 3 hours, day, week, or month), inspect saved readings, and export the selected range as CSV or PDF. The Records area lists saved snapshots and alert transitions; operators can open a saved record to inspect the recorded state. The local service currently saves synthetic snapshots every 30 seconds, even if the browser is closed, and also supports a manual snapshot. History currently contains CPU, memory, disk, temperature, and uptime; extended catalog examples are not saved. Long display ranges are sampled to a maximum of 500 displayed readings. Production collection cadence, history coverage, retention, sampling, and export policy must be approved.</p>
+
+    <h3>4. Alerts and incident investigation</h3>
+    <p>Present active conditions with severity, affected system, metric, observed value, threshold, and age. Repeated readings for an ongoing condition are represented as one active event until recovery is recorded. A system-grouped critical incident view provides context and reminds operators that a threshold breach is not itself a confirmed root cause. In the prototype, browser sound is user-controlled, critical sound repeats while any critical condition remains, and warnings play once; sound requires the dashboard to remain open. The intended production workflow is operator-led and follows approved incident runbooks; the dashboard does not remediate systems.</p>
+
+    <h3>5. Records, notifications, and administration</h3>
+    <p>In addition to system history, the Records area supports browsing saved snapshots and alert transitions, while the incident-record view shows a saved system state. The alert screen has a user-controlled sound setting and a test-alert preview. Sound is local to the open browser; critical audio repeats while critical conditions remain and warnings play once. Email/SMS settings are test-only, accept reserved synthetic destinations, and do not send messages. The prototype supports one-time initial administrator setup and administrator-managed accounts; local password/session controls are not the bank's production identity model.</p>
+
+    <div class="section-label">04 · Intended operating flow</div>
+    <h2>How operators would use it</h2>
+    <ol>
+      <li><strong>Review the fleet:</strong> scan system counts and severity, then use search/status filters to narrow the inventory.</li>
+      <li><strong>Open the affected system:</strong> review current supported measurements, timestamp, source, freshness, and any missing/failed checks.</li>
+      <li><strong>Investigate the time window:</strong> select a recent period such as one hour or one day and compare readings for trends or recurrence.</li>
+      <li><strong>Respond through approved procedures:</strong> use alert context to engage the system owner and follow the bank's runbook and escalation path.</li>
+      <li><strong>Preserve operational context:</strong> retain authorized history and audit events for the approved retention period.</li>
+    </ol>
+
+    <h3>Proposed production data path</h3>
+    <div class="flow">
+      Approved monitoring source or read-only collector
+      <span>→</span> authenticated backend API
+      <span>→</span> protected telemetry store and alert evaluation
+      <span>→</span> dashboard and approved notification channels
+    </div>
+    <p>
+      Prefer approved read-only APIs from monitoring platforms already in use. Add an OS-specific
+      collector only for confirmed gaps and after its scope, identity, network path, deployment,
+      audit trail, and security review are approved. PIM/PAM governs authorized privileged
+      activities and the approved service identity; a human PIM/PAM login by itself is not a
+      continuous monitoring feed. System addresses, if required, belong in protected backend
+      inventory/configuration—not in browser code—and an address alone does not provide telemetry.
+    </p>
+
+    <div class="section-label">05 · Capabilities and delivery status</div>
+    <h2>What exists now and what production requires</h2>
+    <table>
+      <tr><th>Capability</th><th>Current prototype</th><th>Production work still required</th></tr>
+      <tr><td>Fleet and system screens</td><td><span class="tag ready">Demonstrated</span> UI using generated examples.</td><td>Load approved inventory and real measurements from secured backend APIs.</td></tr>
+      <tr><td>History</td><td><span class="tag ready">Demonstrated</span> Local synthetic snapshots; per-system range filters and CSV/PDF export.</td><td>Approved database, retention/backups, access policy, and real source timestamps.</td></tr>
+      <tr><td>Health/threshold display</td><td><span class="tag ready">Demonstrated</span> Illustrative statuses and conditions.</td><td>Operations-approved metrics, thresholds, windows, stale detection, deduplication, recovery, and alert lifecycle.</td></tr>
+      <tr><td>Extended metric catalog</td><td><span class="tag pending">Preview only</span> Generated examples in detail panels; not saved as history or used for health.</td><td>Per-OS source mapping, metric validation, capability handling, and persistence.</td></tr>
+      <tr><td>Browser audio</td><td><span class="tag ready">Local demo</span> User-controlled browser sound for synthetic conditions.</td><td>Approved behavior and support/operational testing. Browser audio alone is not an out-of-band alert channel.</td></tr>
+      <tr><td>Email and SMS</td><td><span class="tag notbuilt">Not connected</span> Settings are test-only; delivery is disabled.</td><td>Confirm provider APIs, secure credentials, routing/recipient approval, retries, delivery outcomes, and escalation.</td></tr>
+      <tr><td>Access and audit</td><td><span class="tag pending">Prototype only</span> Local administrator setup and local protected history operations.</td><td>Bank-approved identity provider, role model, PIM/PAM workflow, central audit, secrets handling, and security review.</td></tr>
+      <tr><td>Host connectivity</td><td><span class="tag notbuilt">Not connected</span> No host collector or PIM/PAM integration.</td><td>Approved source/collector, least-privilege read-only identity, network rules, deployment controls, and pilot validation.</td></tr>
+    </table>
+    <div class="callout critical">
+      Current prototype data must not be used for operational decisions. The prototype is
+      loopback-only, stores synthetic history locally in SQLite, and is not production
+      authentication, hosting, storage, or notification infrastructure.
+    </div>
+
+    <div class="section-label">06 · Screenshots</div>
+    <h2>Interface examples</h2>
+    <p class="small">All screen values and alert scenarios below are synthetic interface examples captured from the local prototype on 29 December 2026. They do not represent measured bank-system conditions.</p>
+
+    <figure class="screenshot-page">
+      <img src="screenshots/01-overview-summary.png" alt="Dashboard overview with fleet trend and active alert list">
+      <figcaption><strong>Figure 1 — Fleet overview and active conditions.</strong> The overview brings a fleet-level trend, status counts, current alert summary, and system inventory into one workspace. Values and thresholds in this screenshot are simulated.</figcaption>
+    </figure>
+
+    <figure class="screenshot-page">
+      <img src="screenshots/04-alerts-preview.png" alt="Alert center with notification channel state and synthetic active conditions">
+      <figcaption><strong>Figure 2 — Alert center.</strong> Shows how active conditions and notification-channel readiness are presented. The screen explicitly says email/SMS delivery is disabled; the listed events are synthetic.</figcaption>
+    </figure>
+
+    <figure class="screenshot-page">
+      <img src="screenshots/03-system-history.png" alt="Per-system history range selector with CSV and PDF export options">
+      <figcaption><strong>Figure 3 — Per-system history controls.</strong> Select a time range, review saved readings, and export CSV or PDF. The visible readings are synthetic local history.</figcaption>
+    </figure>
+
+    <div class="section-label">07 · Production path</div>
+    <h2>Decisions and implementation gates</h2>
+    <table>
+      <tr><th>Gate</th><th>Decision or deliverable</th><th>Why it is required</th></tr>
+      <tr><td>1. Inventory</td><td>Confirm the remaining system names, stable asset identities, owners, environments, supported OS/version, and mandatory versus optional checks.</td><td>Prevents an incorrect inventory and defines which metrics can be trusted per system.</td></tr>
+      <tr><td>2. Source and access</td><td>Identify existing monitoring platforms and approved read-only interfaces; document PIM/PAM approval, service identity, audit, and any collector deployment route.</td><td>Defines how telemetry is obtained without bypassing privileged-access controls.</td></tr>
+      <tr><td>3. Security and hosting</td><td>Approve hosting/network placement, dashboard identity and roles, encryption, secrets storage, data residency, database, backups, audit retention, and recovery targets.</td><td>Protects operational data and establishes production resilience and accountability.</td></tr>
+      <tr><td>4. Operational policy</td><td>Approve thresholds, freshness windows, deduplication/recovery, escalation, sound behavior, alert recipients, retention, and runbooks.</td><td>Reduces noisy or misleading alerts and gives operators an agreed response path.</td></tr>
+      <tr><td>5. Pilot</td><td>Implement one approved source/OS path, test failures and stale data, validate with system owners, then run a limited authorized pilot.</td><td>Proves data quality and supportability before controlled expansion.</td></tr>
+      <tr><td>6. Rollout</td><td>Review pilot results, close security/operations findings, approve runbooks and ownership, and onboard the rest in controlled groups.</td><td>Allows production deployment to be gated by measurable evidence and accountable sign-off.</td></tr>
+    </table>
+
+    <div class="decision-box">
+      <h3>Management sponsorship requested</h3>
+      <ul>
+        <li>Nominate Operations, Security, system-owner, identity/PIM-PAM, infrastructure, and alert-provider decision owners.</li>
+        <li>Approve discovery of the system/OS inventory and existing monitoring platforms before selecting a collector or requesting any host access.</li>
+        <li>Confirm that the first implementation step is a design/approval package followed by an authorized non-production pilot—not direct production connectivity.</li>
+        <li>Set target outcomes and approve the pilot acceptance criteria, including telemetry freshness, alert delivery visibility, and operator response process.</li>
+      </ul>
+    </div>
+
+    <div class="section-label">08 · Outcomes and governance</div>
+    <h2>How success should be measured</h2>
+    <p>Before a pilot, establish a baseline and agree target values with Operations. Potential measures include:</p>
+    <ul>
+      <li>Percentage of in-scope systems with an approved source and a recent successful check.</li>
+      <li>Time from a source-observed threshold breach or heartbeat loss to dashboard visibility.</li>
+      <li>Percentage of alerts with a visible and accurate delivery outcome by channel.</li>
+      <li>False-positive and repeated/flapping alert rate, measured after threshold tuning.</li>
+      <li>Operator time to identify the affected system, review its history, and follow the correct escalation route.</li>
+      <li>Audit completeness for access, configuration changes, alert transitions, acknowledgements, and collector operations.</li>
+    </ul>
+    <p>Metrics and event details should be limited to what is needed for operations. Sensitive process, authentication, and network information requires explicit scope, role restrictions, and retention approval. Collection failures, missing mandatory measurements, and channel failures must remain visible and must never be reported as healthy or successfully delivered.</p>
+
+    <h2>Key decisions still open</h2>
+    <ul>
+      <li>Complete system names, owners, environments, OS versions, and metric requirements.</li>
+      <li>Approved monitoring source(s), PIM/PAM product/workflow, identity and audit expectations, and whether a host agent is allowed for gaps.</li>
+      <li>Production hosting, network zones, identity provider, role model, data store, retention, backup, and recovery objectives.</li>
+      <li>Alert thresholds and evaluation windows; intended email/SMS provider families (Microsoft email and Safaricom SMS are candidates to confirm); recipients, delivery, escalation, and acknowledgement policy.</li>
+    </ul>
+
+    <h2>Closing summary</h2>
+    <p>
+      The project has a working interface for demonstrating a unified monitoring workflow:
+      see the fleet, select a system, inspect its readings, review history, and understand
+      alert context. Its next major step is not entering a production IP into the browser;
+      it is agreeing the approved data source, identity, collection route, and security
+      controls, then implementing and validating that path in a limited authorized pilot.
+      The prototype provides a concrete basis for that design discussion while keeping
+      current examples separate from real operational telemetry.
+    </p>
+    <p class="footnote">Prepared from the current product specification, delivery plan, task backlog, README, and local interface. Intended for internal management discussion. Does not authorize collection, PIM/PAM use, production connectivity, or deployment.</p>
+  </main>
+</body>
+</html>
